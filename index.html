@@ -13,10 +13,11 @@
 <meta property="og:type" content="video.movie">
 <meta property="og:title" content="SEN">
 <meta property="og:description" content="Dunyoda bitta nusxada. Bitta tomoshabin uchun.">
-<meta property="og:image" content="https://huquqpro.github.io/sen/poster.jpg">
+<meta property="og:image" content="https://huquqpro.github.io/sen/poster.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="vendor.js" as="script">
-<link rel="preload" href="film.js" as="script">
+<link rel="preload" href="vendor.js?v=2" as="script">
+<link rel="preload" href="film.js?v=2" as="script">
+<link rel="preload" href="media.js?v=2" as="fetch" crossorigin>
 
 <script>
 /* ==================================================================
@@ -25,14 +26,20 @@
    ================================================================== */
 window.FILM = {
 
-  ism: "",              // Uning ismi, masalan "Madina". Bo‘sh tursa "Sen" deb chiqadi.
+  ism: "",              // Uning ismi, masalan "Madina". Bo‘sh tursa hamma joyda "SEN" chiqadi.
+                        // Ism chiptada, zaldagi o‘rindiqda, osmondagi yulduzlarda va yurak ichida paydo bo‘ladi.
   kimdan: "",           // Sening isming. Xat oxirida va titrlarda chiqadi.
   telegram: "",         // Telegram username'ing, @ belgisisiz. Oxirgi tugma senga yozadi.
 
   kozlari: "qora",      // Ko‘z rangi: "qora", "jigarrang", "yashil" yoki "kok"
-  shahar: [41.31, 69.24], // Yer sharidagi eng yorqin chiroq turgan joy (Toshkent)
 
-  // Xat. Har bir qator alohida abzas bo‘lib chiqadi.
+  shahar: [41.31, 69.24],   // Osmondagi yulduzlar shu joy va shu daqiqa uchun hisoblanadi (Toshkent).
+  shaharNomi: "Toshkent",   // Masalan Samarqand: [39.65, 66.96], Buxoro: [39.77, 64.42], Farg‘ona: [40.38, 71.78]
+
+  ovoz: "",             // Ixtiyoriy. Xatni o‘z ovozing bilan o‘qib yozib ol, faylni yoniga yukla: "ovoz.mp3"
+  rasmlar: [],          // Ixtiyoriy. Suratlaring titrlardagi kinolentaga tushadi: ["1.jpg", "2.jpg"]
+
+  // Xat. Har bir qator alohida abzas bo‘lib, qo‘lda yozilgandek chiqadi. 20 qatordan oshmagani yaxshi.
   xat: [
     "Buni yozishga ancha vaqt jur’atim yetmadi. Shuning uchun film qilib qo‘ya qoldim.",
     "Sen bilan gaplashgan kunim yaxshi o‘tadi. Gaplashmasam, kun shunchaki o‘tadi.",
@@ -72,27 +79,34 @@ main::after{content:"";display:block;height:100vh;height:100lvh}
 .verse small{display:block;font:500 clamp(.95rem,3.9vw,1.1rem)/1.3 var(--text);margin-top:.8em;opacity:.82}
 
 .hud{position:fixed;left:0;right:0;text-align:center;z-index:3;font:500 1.12rem/1 var(--disp);letter-spacing:.045em;font-variant-numeric:tabular-nums;opacity:0;pointer-events:none;text-shadow:0 0 .5em #000}
-#year{top:calc(max(var(--bar),5vh)*.5 + var(--top)*.5 - .56rem)}
+#year{top:max(calc(max(var(--bar),5vh)*.5 + var(--top)*.5 - .56rem),calc(var(--top) + 1.05rem))}
 #bpm{bottom:calc(7vh + 6.9rem + var(--bot));color:var(--milk);font-size:1rem;letter-spacing:.02em}
 #bpm b{display:block;font:800 clamp(2.4rem,min(17vw,8vh),5rem)/.9 var(--disp);letter-spacing:0}
-
-/* Letter */
-#xat{position:fixed;inset:0;display:grid;place-content:center;padding:calc(3.5rem + var(--top)) 0 calc(2.5rem + var(--bot));visibility:hidden}
-#xat.on{visibility:visible}
-#xat div{width:min(84vw,31rem);display:grid;gap:clamp(.7rem,2.1vh,1.15rem);color:var(--milk);font-size:clamp(1.06rem,4.75vw,1.36rem);line-height:1.42}
-#xat p{opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0))*1.1rem));text-shadow:0 0 1.2em #000;text-wrap:pretty}
-#xat p.last{font:italic 500 1.55em/1.2 var(--verse)}
-#xat p.from{opacity:calc(var(--o,0)*.85)}
 
 /* Credits */
 #titr{position:fixed;left:0;right:0;top:0;visibility:hidden;color:var(--milk);text-align:center;will-change:transform}
 #titr.on{visibility:visible}
-#titr dl{width:min(88vw,34rem);margin:auto;display:grid;gap:clamp(2rem,5.4vh,3rem)}
+#titr dl{width:min(88vw,34rem);margin:auto;display:grid;gap:clamp(2.6rem,7vh,4rem)}
 #titr dt{font-size:1.06rem;line-height:1.2;opacity:.74}
 #titr dd{margin:0;font:800 clamp(2.1rem,10.4vw,3.5rem)/1.0 var(--disp);text-wrap:balance}
 #titr dd small{display:block;font:500 1.06rem/1.35 var(--text);opacity:.74;margin-top:.45em}
 #titr .fine{width:min(76vw,24rem);margin:16vh auto 0;font-size:1.06rem;line-height:1.45;text-wrap:balance;opacity:.86}
 #titr .fine+.fine{margin-top:1.6rem}
+/* the reel: frames of what she has just watched */
+.fr{--w:min(72vw,21rem);position:relative;width:var(--w);margin:0 auto 1.1rem;padding:calc(var(--w)*.030) calc(var(--w)*.098);background:#0b0705;box-shadow:0 .8rem 2.6rem rgba(0,0,0,.55);transform:rotate(var(--r,-1.4deg))}
+.fr::before,.fr::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--w)*.040);background:radial-gradient(closest-side,#0000 98%,#0b0705) 0 0/100% 0,linear-gradient(#d9c7a4 0 0) 50% calc(var(--w)*.018)/100% calc(var(--w)*.052) repeat-y;background-size:0 0,100% calc(var(--w)*.0905);-webkit-mask:repeating-linear-gradient(#000 0 calc(var(--w)*.0525),#0000 calc(var(--w)*.0525) calc(var(--w)*.0905));mask:repeating-linear-gradient(#000 0 calc(var(--w)*.0525),#0000 calc(var(--w)*.0525) calc(var(--w)*.0905));background:#cdbb98;border-radius:2px;opacity:.86}
+.fr.cut:not(.ok){display:none}
+.fr::before{left:calc(var(--w)*.030)}.fr::after{right:calc(var(--w)*.030)}
+.fr canvas,.fr img,.fr video{display:block;width:100%;aspect-ratio:1.37;object-fit:cover;background:#15100c;border-radius:calc(var(--w)*.012)}
+#koz{pointer-events:auto}#koz .in{position:relative;overflow:hidden;border-radius:calc(var(--w)*.012);background:radial-gradient(90% 90% at 50% 40%,#3a2a1c,#120c08)}
+#koz .in::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 calc(var(--w)*.16) rgba(0,0,0,.72)}
+#koz video{transform:scaleX(-1);filter:grayscale(1) contrast(1.10) brightness(1.06) sepia(.10);transition:filter 3.2s ease-in-out,opacity 1.2s;opacity:0}#koz.live video{opacity:1}#koz.rang video{filter:grayscale(0) contrast(1.04) brightness(1.08) saturate(1.10) sepia(.06)}
+#koz button{position:absolute;inset:0;width:100%;border:0;background:none;color:var(--milk);font:700 1.12rem/1.3 var(--text);cursor:pointer;z-index:2}#koz button span{display:inline-block;padding:.62rem 1.15rem .7rem;border:1.5px solid rgba(255,241,214,.62);border-radius:3px;background:rgba(0,0,0,.30)}#koz button:active span{transform:translateY(1px)}#koz button:focus-visible{outline:3px solid var(--saf);outline-offset:-6px}#koz.live button,#koz.no button{display:none}
+#koz p{position:absolute;inset:0;display:none;place-items:center;padding:0 1.2rem;font-size:1.12rem;line-height:1.35;text-wrap:balance}#koz.no p{display:grid}
+#titr .mir{display:block;font-size:1rem;line-height:1.35;opacity:.7;margin-top:.5rem;text-wrap:balance}
+#titr blockquote{margin:0 auto;width:min(82vw,26rem);display:grid;gap:.35rem}#titr blockquote b{font:800 clamp(1.9rem,9vw,3rem)/1.02 var(--disp)}#titr blockquote i{font:500 1.06rem/1.3 var(--text);opacity:.76}#titr blockquote svg{width:7.4rem;height:1.3rem;margin:0 auto .2rem;fill:var(--saf)}
+/* names of the constellations */
+.sn{position:fixed;left:0;top:0;z-index:3;font:500 1.02rem/1 var(--text);color:#bcd6f5;opacity:0;pointer-events:none;white-space:nowrap;text-shadow:0 0 .5em #000,0 0 1.2em #000}
 #tamom{position:fixed;inset:0;display:grid;place-items:center;font:800 clamp(5rem,29vw,12rem)/1 var(--disp);color:var(--milk);visibility:hidden;opacity:var(--o,0)}
 
 /* Ticket */
@@ -134,12 +148,13 @@ html.tk #gate.torn .cta{opacity:0}
 #out .ticket td{border-top-color:rgba(90,4,22,.3)}
 #out .ticket{--w:min(70vw,39vh,320px)}
 @supports (height:1svh){.ticket{--w:min(74vw,43svh,320px)}#out .ticket{--w:min(70vw,39svh,320px)}}
-#out .ticket{transition:width .7s cubic-bezier(.3,.9,.3,1)}#out.done .ticket{--w:min(56vw,31vh,280px)}
+#out.done{opacity:1}#out.done .ticket{opacity:var(--o,0);transition:none}
 .btn{pointer-events:auto;display:inline-block;min-height:52px;padding:.72rem 1.7rem .8rem;border:0;border-radius:3px;background:var(--anor);color:#fff;font:700 1.24rem/1.2 var(--text);text-decoration:none;cursor:pointer;box-shadow:0 .5rem 2rem rgba(194,15,52,.45)}
 .btn:active{transform:translateY(2px)}
 .btn:focus-visible,#snd:focus-visible{outline:3px solid var(--saf);outline-offset:4px}
 #ans{text-align:center;color:var(--milk);display:grid;gap:.9rem;justify-items:center;min-height:6.4rem;align-content:start;text-shadow:0 0 .7em #000;font-size:1.16rem;line-height:1.35}
 #ans strong{font:800 2.2rem/1.05 var(--disp)}
+#ans.fin{position:fixed;left:0;right:0;bottom:calc(5.2vh + var(--bot));min-height:0;opacity:0;pointer-events:none}#ans.fin.late{opacity:1;transition:opacity 2.4s}#ans.fin.late .btn{pointer-events:auto}#ans.fin strong{font-size:clamp(3rem,15vw,5.6rem);line-height:.95}
 
 #snd{position:fixed;right:calc(.5rem + env(safe-area-inset-right,0px));top:calc(.4rem + var(--top));z-index:12;width:46px;height:46px;border:0;background:none;color:#fff;opacity:0;pointer-events:none;transition:opacity .6s;cursor:pointer;padding:11px}
 html.in #snd{opacity:.72;pointer-events:auto}
@@ -154,13 +169,13 @@ html.in #snd{opacity:.72;pointer-events:auto}
   .sub{font-size:clamp(1.5rem,2.3vw,2.3rem);width:min(70vw,46rem)}
   .verse{font-size:clamp(1.7rem,2.9vw,2.9rem);width:min(80vw,60rem)}
   #titr dd{font-size:clamp(2.6rem,5vw,4.4rem)}#tamom{font-size:16vw}
-  .ticket{--w:min(40vh,340px)}#xat div{font-size:1.32rem}#bpm{bottom:15vh}
-  #out .ticket{--w:min(35vh,320px)}#out.done .ticket{--w:min(31vh,290px)}#ans{min-height:0}
+  .ticket{--w:min(40vh,340px)}#bpm{bottom:15vh}
+  #out .ticket{--w:min(35vh,320px)}#ans{min-height:0}
 }
-@media (max-height:520px) and (orientation:landscape){.ticket,#out .ticket{--w:min(49vh,300px)}#out.done .ticket{--w:min(47vh,290px)}#gate,#out{grid-auto-flow:column;gap:6vw}}
+@media (max-height:520px) and (orientation:landscape){.ticket,#out .ticket{--w:min(49vh,300px)}#gate,#out{grid-auto-flow:column;gap:6vw}}
 /* No WebGL: the words still arrive, simply, one after another */
-html.nogl section{height:auto}html.nogl #gl,html.nogl .hud,html.nogl #snd,html.nogl #hint,html.nogl #seen,html.nogl #press{display:none}
-html.nogl .sub,html.nogl #xat,html.nogl #titr,html.nogl #tamom,html.nogl #out{position:static;visibility:visible;opacity:1;transform:none;margin:0 auto;padding:18vh 0;pointer-events:auto}html.nogl .sub .w{opacity:1;filter:none}html.nogl #xat p{opacity:1;transform:none}html.nogl #out .ticket{transform:none}
+html.nogl section{height:auto}html.nogl #gl,html.nogl .hud,html.nogl #snd,html.nogl #hint,html.nogl #seen,html.nogl #press,html.nogl .fr{display:none}html.nogl #xat{width:min(86vw,32rem);margin:0 auto;padding:16vh 0;color:var(--milk);display:grid;gap:1rem;font-size:1.2rem}html:not(.nogl) #xat{display:none}
+html.nogl .sub,html.nogl #titr,html.nogl #tamom,html.nogl #out{position:static;visibility:visible;opacity:1;transform:none;margin:0 auto;padding:18vh 0;pointer-events:auto}html.nogl .sub .w{opacity:1;filter:none}html.nogl #out .ticket{transform:none}
 @media (prefers-reduced-motion:reduce){#hint::after{animation:none}.sub .w{filter:none}}
 </style>
 </head>
@@ -187,52 +202,71 @@ html.nogl .sub,html.nogl #xat,html.nogl #titr,html.nogl #tamom,html.nogl #out{po
 </div>
 
 <main id="film">
-  <section data-act="hall" style="--len:3.0">
-    <p class="sub" data-t=".05 .23">Zal bo‘m-bo‘sh.</p>
-    <p class="sub" data-t=".25 .45">Chunki bu film bitta tomoshabin uchun olingan.</p>
-    <p class="sub" data-t=".455 .565">Joying tayyor.</p>
+  <section data-act="hall" style="--len:3.1">
+    <p class="sub" data-t=".05 .20">Zal bo‘m-bo‘sh.</p>
+    <p class="sub" data-t=".22 .37">Chunki bu film bitta tomoshabin uchun olingan.</p>
+    <p class="sub" data-t=".405 .535">Joying tayyor.</p>
   </section>
-  <section data-act="cosmos" style="--len:4.5">
-    <p class="sub" data-t=".010 .122">Hammasi bitta uchqundan boshlangan.</p>
-    <p class="sub" data-t=".255 .375">Keyin milliardlab yulduz yondi.</p>
-    <p class="sub" data-t=".585 .720">Shu kichkina sayyorada 8&nbsp;milliard odam yashaydi.</p>
-    <p class="sub" data-t=".745 .885">Lekin bitta chiroq boshqacha yonadi.</p>
+  <section data-act="cosmos" style="--len:5.6">
+    <p class="sub" data-t=".062 .132">Hammasi bitta uchqundan boshlangan.</p>
+    <p class="sub" data-t=".255 .365">Keyin milliardlab yulduz yondi.</p>
+    <p class="sub" data-t=".575 .685">Shu kichkina sayyorada 8&nbsp;milliard odam yashaydi.</p>
+    <p class="sub" data-t=".765 .885">Lekin bitta chiroq boshqacha yonadi.</p>
   </section>
-  <section data-act="field" style="--len:8.2">
-    <p class="sub" data-t=".075 .150">Dunyo bor edi.</p>
-    <p class="sub" data-t=".158 .235">Faqat rangi yo‘q edi.</p>
-    <p class="sub" data-t=".243 .292">Keyin…</p>
-    <p class="sub" data-t=".385 .452">…kelding.</p>
-    <p class="sub col" data-t=".470 .545">Va hammasi rangga kirdi.</p>
-    <p class="sub col" data-t=".565 .655">Sen kulsang, bahor keladi.</p>
-    <p class="sub col" data-t=".685 .800">Sen gapirsang, shamol ham jim bo‘lib tinglaydi.</p>
-    <p class="sub col" data-t=".850 .955">Sen qarasang, quyosh uyalib, yuzini yashiradi.</p>
+  <section data-act="field" style="--len:9.2">
+    <p class="sub" data-t=".070 .134">Dunyo bor edi.</p>
+    <p class="sub" data-t=".142 .208">Faqat rangi yo‘q edi.</p>
+    <p class="sub" data-t=".215 .260">Keyin…</p>
+    <p class="sub" data-t=".345 .408">…kelding.</p>
+    <p class="sub col" data-t=".425 .498">Va hammasi rangga kirdi.</p>
+    <p class="sub col" data-t=".515 .600">Sen kulsang, bahor keladi.</p>
+    <p class="sub col" data-t=".668 .792">Sen gapirsang, yomg‘ir ham to‘xtab tinglaydi.</p>
+    <p class="sub col" data-t=".858 .955">Sen qarasang, quyosh uyalib, yuzini yashiradi.</p>
   </section>
-  <section data-act="eye" style="--len:3.7">
+  <section data-act="eye" style="--len:3.6">
     <p class="sub col verse" data-t=".24 .52">Qaro ko‘zum, kelu mardumlig‘ <br class="m">emdi fan qilg‘il,<br> Ko‘zum qarosig‘a mardum <br class="m">kibi vatan qilg‘il.<small>Alisher Navoiy</small></p>
     <p class="sub col" data-t=".55 .73">Besh yuz yil oldin yozilgan. Lekin, menimcha, sen haqingda.</p>
     <p class="sub col" data-t=".76 .90">Ko‘z sevganini ko‘rsa, qorachig‘i kengayadi.</p>
   </section>
-  <section data-act="heart" style="--len:3.4">
-    <p class="sub col" data-t=".33 .50">Bu esa mening yuragim.</p>
-    <p class="sub col" id="press" data-t=".53 .86">Barmog‘ingni ekranga bosib tur.</p>
-    <p class="sub col" id="seen" data-t=".53 .86">Ko‘rdingmi? Sen yaqin kelsang, har doim shunaqa.</p>
+  <section data-act="dome" style="--len:4.9">
+    <p class="sub col" data-t=".05 .235">Navoiy yoridan ko‘z qorasida vatan qurishni so‘ragan.</p>
+    <p class="sub col" data-t=".42 .575">Men o‘zim qurib qo‘ya qoldim.</p>
+    <p class="sub col" data-t=".675 .805">Tomi ham ochiladi.</p>
   </section>
-  <section data-act="letter" style="--len:3.2"><div id="xat"><div></div></div></section>
-  <section data-act="credits" style="--len:3.7">
+  <section data-act="sky" style="--len:7.2">
+    <p class="sub col" id="osmon" data-t=".045 .155">Bu rasm emas. Hozir tepangda turgan haqiqiy osmon.</p>
+    <p class="sub col" data-t=".185 .300">Ular ming yillardan beri joyidan qimirlamagan.</p>
+    <p class="sub col" data-t=".322 .408">Bugun bir marta qimirlaydi.</p>
+    <p class="sub col" data-t=".595 .690">Sen uchun.</p>
+    <p class="sub col" data-t=".745 .825">Men esa shu yerdaman.</p>
+    <p class="sub col" data-t=".840 .928">Yonimda joy bor.</p>
+  </section>
+  <section data-act="heart" style="--len:4.3">
+    <p class="sub col" data-t=".29 .42">Bu esa mening yuragim.</p>
+    <p class="sub col" id="press" data-t=".445 .855">Barmog‘ingni ekranga bosib tur.</p>
+    <p class="sub col" id="seen" data-t=".445 .870">Ichida kim yashashini ko‘rdingmi?</p>
+  </section>
+  <section data-act="letter" style="--len:6.8"><div id="xat"></div></section>
+  <section data-act="credits" style="--len:6.4">
     <div id="titr">
       <dl>
-        <div><dt>Bosh rolda</dt><dd data-ism>Sen</dd></div>
+        <div><div class="fr" id="koz" style="--r:-1.2deg"><div class="in"><video playsinline muted></video><button type="button"><span>Bosh rol ijrochisini ko‘rish</span></button><p>Mayli. Ko‘zimni yumsam ham ko‘raman.</p></div></div><dt>Bosh rolda</dt><dd data-ism>Sen</dd><small class="mir">Kamera yoqiladi. Faqat o‘zing ko‘rasan, hech qayerga yuborilmaydi.</small></div>
         <div data-kim hidden><dt>Muallif</dt><dd data-kimdan></dd></div>
-        <div><dt>Rejissyor</dt><dd>Taqdir</dd></div>
+        <div data-fr="hall"><dt>Rejissyor</dt><dd>Taqdir</dd></div>
         <div><dt>Ssenariy</dt><dd>Tasodif</dd></div>
-        <div><dt>Operator</dt><dd>Mening ko‘zlarim</dd></div>
+        <div data-fr="field"><dt>Yorug‘lik</dt><dd>Sening borliging</dd></div>
+        <div data-fr="eye"><dt>Operator</dt><dd>Mening ko‘zlarim</dd></div>
+        <div data-fr="dome"><dt>Me’mor</dt><dd>Alisher Navoiy</dd></div>
         <div><dt>Musiqa</dt><dd>Sening kulging</dd></div>
-        <div><dt>Yorug‘lik</dt><dd>Sening borliging</dd></div>
+        <div data-fr="sky"><dt>Ommaviy sahnalarda</dt><dd>15&#8239;544 ta haqiqiy yulduz</dd></div>
+        <div data-fr="heart"><dt>Kaskadyor</dt><dd>Yuragim<small>Barcha yiqilishlar haqiqiy</small></dd></div>
         <div><dt>Pardoz</dt><dd>Kerak bo‘lmadi</dd></div>
-        <div><dt>Kaskadyor</dt><dd>Yuragim<small>Barcha yiqilishlar haqiqiy</small></dd></div>
+        <div id="rasm" hidden></div>
+        <blockquote><svg viewBox="0 0 120 22" aria-label="5 yulduz"><path id="yl" d="M12 1l3.1 6.900 7.500.800-5.600 5 1.600 7.300L12 17.300 5.400 21 7 13.700l-5.600-5 7.500-.800z"/><use href="#yl" x="24"/><use href="#yl" x="48"/><use href="#yl" x="72"/><use href="#yl" x="96"/></svg><b>«Absolute cinema.»</b><i>Yuragim</i></blockquote>
+        <blockquote><b>«Bir marta ham ko‘z yummadim.»</b><i>Ko‘zlarim</i></blockquote>
+        <blockquote><b>«Har kuni qayta ko‘raman.»</b><i>Men</i></blockquote>
       </dl>
-      <p class="fine">Suratga olish paytida birorta ham yulduz zarar ko‘rmadi.</p>
+      <p class="fine">Suratga olish paytida birorta ham yulduz zarar ko‘rmadi. Faqat joyidan sal surildi.</p>
       <p class="fine">Barcha tuyg‘ular haqiqiy. Har qanday o‘xshashlik tasodif emas.</p>
     </div>
     <p id="tamom">Tamom</p>
@@ -249,6 +283,7 @@ html.nogl .sub,html.nogl #xat,html.nogl #titr,html.nogl #tamom,html.nogl #out{po
 </main>
 
 <div class="hud" id="year"></div>
+<span class="sn"></span><span class="sn"></span><span class="sn"></span><span class="sn"></span>
 <div class="hud" id="bpm"><b>72</b>zarba bir daqiqada</div>
 
 <div id="out" class="col">
@@ -273,8 +308,9 @@ html.nogl .sub,html.nogl #xat,html.nogl #titr,html.nogl #tamom,html.nogl #out{po
 <button id="snd" aria-pressed="true" aria-label="Ovoz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="wv" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 <p id="hint">Pastga suring</p>
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:2rem">Bu film uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
-<!-- Shahar chiroqlari: GeoNames (CC BY 4.0). Qit’alar: Natural Earth. Shriftlar: Big Shoulders, Alegreya, Alegreya Sans (SIL OFL). 3D: three.js (MIT). -->
-<script src="vendor.js"></script>
-<script src="film.js"></script>
+<!-- Yer xaritalari: Solar System Scope (CC BY 4.0), NASA. Yulduzlar: Hipparcos, d3-celestial (BSD). Pianino: Salamander Grand Piano, Alexander Holm (CC BY 3.0). Violonchel, arfa: tonejs-instruments (CC BY 3.0). Boshqa cholg‘ular: FluidR3 GM (CC BY 3.0). Shriftlar: Big Shoulders, Alegreya, Alegreya Sans, Marck Script (SIL OFL). 3D: three.js (MIT). -->
+<script>window.SEN_MEDIA_SIZE=5414091;window.SEN_V="?v=2";</script>
+<script src="vendor.js?v=2"></script>
+<script src="film.js?v=2"></script>
 </body>
 </html>

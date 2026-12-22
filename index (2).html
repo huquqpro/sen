@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>SEN</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Dunyoda bitta nusxada. Bitta tomoshabin uchun.">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<meta property="og:url" content="https://huquqpro.github.io/sen/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="video.movie">
+<meta property="og:title" content="SEN">
+<meta property="og:description" content="Dunyoda bitta nusxada. Bitta tomoshabin uchun.">
+<meta property="og:image" content="https://huquqpro.github.io/sen/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="vendor.js" as="script">
+<link rel="preload" href="film.js" as="script">
+
+<script>
+/* ==================================================================
+   SOZLAMALAR. Faqat shu joyni o‘zgartirsang yetadi.
+   Matnni "qo‘shtirnoq" ichida yoz, oxiridagi vergulni o‘chirib yuborma.
+   ================================================================== */
+window.FILM = {
+
+  ism: "",              // Uning ismi, masalan "Madina". Bo‘sh tursa "Sen" deb chiqadi.
+  kimdan: "",           // Sening isming. Xat oxirida va titrlarda chiqadi.
+  telegram: "",         // Telegram username'ing, @ belgisisiz. Oxirgi tugma senga yozadi.
+
+  kozlari: "qora",      // Ko‘z rangi: "qora", "jigarrang", "yashil" yoki "kok"
+  shahar: [41.31, 69.24], // Yer sharidagi eng yorqin chiroq turgan joy (Toshkent)
+
+  // Xat. Har bir qator alohida abzas bo‘lib chiqadi.
+  xat: [
+    "Buni yozishga ancha vaqt jur’atim yetmadi. Shuning uchun film qilib qo‘ya qoldim.",
+    "Sen bilan gaplashgan kunim yaxshi o‘tadi. Gaplashmasam, kun shunchaki o‘tadi.",
+    "Yulduzlarni va’da qilmayman, ular osmonda turaversin. Oddiy narsalarni va’da qilaman: choying sovib qolmasligini, gapingni oxirigacha eshitishimni va kulishing uchun har kuni bitta sabab topishimni.",
+    "Borliging uchun rahmat.",
+    "Maftuningman."
+  ]
+};
+</script>
+
+<style>
+
+:root{color-scheme:dark;--milk:#fff1d6;--anor:#c20f34;--saf:#f8a51b;--fer:#13a29b;--nil:#17348f;--paper:#d9d6cf;--ink:#0a0a0a;
+  --disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--text:"Alegreya Sans","Segoe UI",Roboto,sans-serif;--verse:"Alegreya",Georgia,serif;
+  --bot:env(safe-area-inset-bottom,0px);--top:env(safe-area-inset-top,0px);--bar:0px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#000;scrollbar-width:none;overscroll-behavior:none}
+html::-webkit-scrollbar{display:none}
+body{background:#000;color:#fff;font:500 18px/1.5 var(--text);font-variant-numeric:lining-nums;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow-x:hidden;-webkit-text-size-adjust:100%}
+html.locked,html.locked body{overflow:hidden;height:100%}
+#gl{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;display:block;opacity:0;transition:opacity 1.6s;touch-action:pan-y}
+html.lit #gl{opacity:1}
+main{position:relative;z-index:2;pointer-events:none}
+section{position:relative;height:calc(var(--len)*100vh);height:calc(var(--len)*100lvh)}
+main::after{content:"";display:block;height:100vh;height:100lvh}
+
+/* Subtitles: the narrator speaks the way films do. */
+.sub{position:fixed;left:0;right:0;bottom:calc(max(var(--bar),7vh) + 1.6rem + var(--bot));margin:auto;width:min(86vw,30rem);text-align:center;text-wrap:balance;
+  font-size:clamp(1.28rem,5.9vw,1.85rem);line-height:1.24;font-weight:500;text-shadow:0 0 .12em rgba(0,0,0,.75),0 .05em .5em rgba(0,0,0,.65);visibility:hidden;opacity:calc(1 - var(--b,0));will-change:opacity}
+.sub.on{visibility:visible}
+.sub .w{display:inline-block;opacity:clamp(0,calc(var(--a,0)*(var(--n) + 1.6) - var(--i)),1);filter:blur(calc((1 - clamp(0,calc(var(--a,0)*(var(--n) + 1.6) - var(--i)),1))*7px))}
+.sub.col{color:var(--milk)}
+.sub.mid{bottom:auto;top:50%;transform:translateY(-50%)}
+.sub.big{font:800 clamp(3.6rem,19vw,8rem)/1 var(--disp)}
+.verse{font:italic 500 clamp(1.34rem,6.15vw,2.1rem)/1.32 var(--verse);width:min(92vw,40rem);text-wrap:pretty}
+@media (min-width:620px){br.m{display:none}}
+.verse small{display:block;font:500 clamp(.95rem,3.9vw,1.1rem)/1.3 var(--text);margin-top:.8em;opacity:.82}
+
+.hud{position:fixed;left:0;right:0;text-align:center;z-index:3;font:500 1.12rem/1 var(--disp);letter-spacing:.045em;font-variant-numeric:tabular-nums;opacity:0;pointer-events:none;text-shadow:0 0 .5em #000}
+#year{top:calc(max(var(--bar),5vh)*.5 + var(--top)*.5 - .56rem)}
+#bpm{bottom:calc(7vh + 6.9rem + var(--bot));color:var(--milk);font-size:1rem;letter-spacing:.02em}
+#bpm b{display:block;font:800 clamp(2.4rem,min(17vw,8vh),5rem)/.9 var(--disp);letter-spacing:0}
+
+/* Letter */
+#xat{position:fixed;inset:0;display:grid;place-content:center;padding:calc(3.5rem + var(--top)) 0 calc(2.5rem + var(--bot));visibility:hidden}
+#xat.on{visibility:visible}
+#xat div{width:min(84vw,31rem);display:grid;gap:clamp(.7rem,2.1vh,1.15rem);color:var(--milk);font-size:clamp(1.06rem,4.75vw,1.36rem);line-height:1.42}
+#xat p{opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0))*1.1rem));text-shadow:0 0 1.2em #000;text-wrap:pretty}
+#xat p.last{font:italic 500 1.55em/1.2 var(--verse)}
+#xat p.from{opacity:calc(var(--o,0)*.85)}
+
+/* Credits */
+#titr{position:fixed;left:0;right:0;top:0;visibility:hidden;color:var(--milk);text-align:center;will-change:transform}
+#titr.on{visibility:visible}
+#titr dl{width:min(88vw,34rem);margin:auto;display:grid;gap:clamp(2rem,5.4vh,3rem)}
+#titr dt{font-size:1.06rem;line-height:1.2;opacity:.74}
+#titr dd{margin:0;font:800 clamp(2.1rem,10.4vw,3.5rem)/1.0 var(--disp);text-wrap:balance}
+#titr dd small{display:block;font:500 1.06rem/1.35 var(--text);opacity:.74;margin-top:.45em}
+#titr .fine{width:min(76vw,24rem);margin:16vh auto 0;font-size:1.06rem;line-height:1.45;text-wrap:balance;opacity:.86}
+#titr .fine+.fine{margin-top:1.6rem}
+#tamom{position:fixed;inset:0;display:grid;place-items:center;font:800 clamp(5rem,29vw,12rem)/1 var(--disp);color:var(--milk);visibility:hidden;opacity:var(--o,0)}
+
+/* Ticket */
+#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;align-content:center;gap:clamp(1rem,3.4vh,2rem);perspective:1100px;padding:calc(1rem + var(--top)) 1rem calc(1rem + var(--bot));touch-action:none;overflow:hidden}
+#gate[hidden],#out[hidden]{display:none}
+#t1,.cta{opacity:0;transition:opacity 1.1s}html.tk #t1,html.tk .cta{opacity:1}
+#gate::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 18px 5px rgba(255,255,255,.55),0 0 70px 22px rgba(255,255,255,.16);animation:lamp 1.6s ease-in-out infinite alternate;transition:opacity .8s}html.tk #gate::before{opacity:0;animation:none}
+@keyframes lamp{from{opacity:.25}to{opacity:.9}}
+.ticket{--w:min(74vw,43vh,320px);position:relative;width:var(--w);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));font-family:var(--text);color:var(--ink);filter:drop-shadow(0 0 34px rgba(255,255,255,.17))}
+.tp,.ts{display:block;width:100%;border:0;text-align:start;color:inherit;font:inherit;background:
+  radial-gradient(120% 60% at 30% 0,rgba(255,255,255,.55),transparent 60%),linear-gradient(100deg,rgba(0,0,0,.10),transparent 22%,rgba(255,255,255,.20) 55%,rgba(0,0,0,.12)),var(--paper)}
+.tp{position:relative;padding:calc(var(--w)*.055) calc(var(--w)*.075) calc(var(--w)*.075);
+  -webkit-mask:radial-gradient(circle calc(var(--w)*.0125) at 50% 100%,#0000 96%,#000) 0 0/calc(var(--w)*.05) 100%;mask:radial-gradient(circle calc(var(--w)*.0125) at 50% 100%,#0000 96%,#000) 0 0/calc(var(--w)*.05) 100%;border-radius:calc(var(--w)*.03) calc(var(--w)*.03) 0 0}
+.ts{position:relative;cursor:grab;touch-action:none;padding:calc(var(--w)*.07) calc(var(--w)*.075) calc(var(--w)*.06);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--w)*.05);transform-origin:12% 0;
+  -webkit-mask:radial-gradient(circle calc(var(--w)*.0125) at 50% 0,#0000 96%,#000) 0 0/calc(var(--w)*.05) 100%;mask:radial-gradient(circle calc(var(--w)*.0125) at 50% 0,#0000 96%,#000) 0 0/calc(var(--w)*.05) 100%;border-radius:0 0 calc(var(--w)*.03) calc(var(--w)*.03)}
+.ts:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.ticket canvas{display:block;width:calc(100% + var(--w)*.15);margin:calc(var(--w)*-.055) calc(var(--w)*-.075) calc(var(--w)*.05);height:calc(var(--w)*.17)}
+.ticket svg{display:block;width:100%;height:auto;margin:calc(var(--w)*.035) 0 calc(var(--w)*.05)}
+.ticket h1,.ticket h2{font:500 calc(var(--w)*.062)/1.2 var(--text)}
+.ticket .film{font:700 calc(var(--w)*.071)/1.2 var(--text);margin-bottom:calc(var(--w)*.035)}
+.ticket table{width:100%;border-collapse:collapse;font-size:calc(var(--w)*.0615);line-height:1.2}
+.ticket td{padding:calc(var(--w)*.0165) 0;border-top:1px solid rgba(0,0,0,.28);vertical-align:baseline}
+.ticket td+td{text-align:end;font-weight:700}
+.ts i{flex:1;height:calc(var(--w)*.115);background:repeating-linear-gradient(90deg,#0a0a0a 0 2px,#0000 2px 5px,#0a0a0a 5px 6px,#0000 6px 8px,#0a0a0a 8px 11px,#0000 11px 13px)}
+.ts b{font:800 calc(var(--w)*.125)/1 var(--disp)}
+.cta{text-align:center;font-size:clamp(1.1rem,4.9vw,1.3rem);line-height:1.3;text-shadow:0 0 .6em #000;transition:opacity .4s}
+.cta small{display:block;font-size:.84em;opacity:.72;margin-top:.15em}
+html.tk #gate.wait .cta{opacity:.55}
+#gate.torn{pointer-events:none}
+html.tk #gate.torn .cta{opacity:0}
+.bit{position:absolute;width:7px;height:5px;background:var(--paper);left:50%;top:50%;pointer-events:none}
+
+/* The second ticket, in colour */
+#out{position:fixed;inset:0;z-index:9;display:grid;place-items:center;align-content:center;gap:clamp(1rem,3vh,1.7rem);perspective:1100px;padding:calc(1rem + var(--top)) 1rem calc(1rem + var(--bot));opacity:min(1,calc(var(--o,0)*6));visibility:hidden}
+#out.on{visibility:visible}
+#out .ticket{--paper:#fff1d6;--ink:#5a0416;transform:translateY(calc((1 - var(--o,0))*38vh)) rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + (1 - var(--o,0))*-70deg));filter:drop-shadow(0 0 40px rgba(248,165,27,.30))}
+#out .ts{cursor:default}
+#out .ts i{background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#0000 2px 5px,var(--ink) 5px 6px,#0000 6px 8px,var(--ink) 8px 11px,#0000 11px 13px)}
+#out .ticket td{border-top-color:rgba(90,4,22,.3)}
+#out .ticket{--w:min(70vw,39vh,320px)}
+@supports (height:1svh){.ticket{--w:min(74vw,43svh,320px)}#out .ticket{--w:min(70vw,39svh,320px)}}
+#out .ticket{transition:width .7s cubic-bezier(.3,.9,.3,1)}#out.done .ticket{--w:min(56vw,31vh,280px)}
+.btn{pointer-events:auto;display:inline-block;min-height:52px;padding:.72rem 1.7rem .8rem;border:0;border-radius:3px;background:var(--anor);color:#fff;font:700 1.24rem/1.2 var(--text);text-decoration:none;cursor:pointer;box-shadow:0 .5rem 2rem rgba(194,15,52,.45)}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible,#snd:focus-visible{outline:3px solid var(--saf);outline-offset:4px}
+#ans{text-align:center;color:var(--milk);display:grid;gap:.9rem;justify-items:center;min-height:6.4rem;align-content:start;text-shadow:0 0 .7em #000;font-size:1.16rem;line-height:1.35}
+#ans strong{font:800 2.2rem/1.05 var(--disp)}
+
+#snd{position:fixed;right:calc(.5rem + env(safe-area-inset-right,0px));top:calc(.4rem + var(--top));z-index:12;width:46px;height:46px;border:0;background:none;color:#fff;opacity:0;pointer-events:none;transition:opacity .6s;cursor:pointer;padding:11px}
+html.in #snd{opacity:.72;pointer-events:auto}
+#snd svg{display:block;width:24px;height:24px;filter:drop-shadow(0 0 3px #000)}
+#snd[aria-pressed=false] .wv,#snd[aria-pressed=true] .x{display:none}
+#hint{position:fixed;left:0;right:0;bottom:calc(1.1rem + var(--bot));z-index:4;text-align:center;font-size:1.02rem;opacity:0;transition:opacity .8s;pointer-events:none;text-shadow:0 0 .6em #000,0 0 .2em #000}
+#hint.on{opacity:.92}#hint.min{font-size:0;bottom:calc(.7rem + var(--bot))}#hint.min::after{height:1.7rem}
+#hint::after{content:"";display:block;width:1.5px;height:2.1rem;margin:.45rem auto 0;background:linear-gradient(#fff,#fff) 0 0/100% 40% no-repeat,rgba(255,255,255,.28);animation:run 1.7s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes run{0%{background-position:0 -70%}100%{background-position:0 170%}}
+#sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (orientation:landscape) and (min-width:760px){
+  .sub{font-size:clamp(1.5rem,2.3vw,2.3rem);width:min(70vw,46rem)}
+  .verse{font-size:clamp(1.7rem,2.9vw,2.9rem);width:min(80vw,60rem)}
+  #titr dd{font-size:clamp(2.6rem,5vw,4.4rem)}#tamom{font-size:16vw}
+  .ticket{--w:min(40vh,340px)}#xat div{font-size:1.32rem}#bpm{bottom:15vh}
+  #out .ticket{--w:min(35vh,320px)}#out.done .ticket{--w:min(31vh,290px)}#ans{min-height:0}
+}
+@media (max-height:520px) and (orientation:landscape){.ticket,#out .ticket{--w:min(49vh,300px)}#out.done .ticket{--w:min(47vh,290px)}#gate,#out{grid-auto-flow:column;gap:6vw}}
+/* No WebGL: the words still arrive, simply, one after another */
+html.nogl section{height:auto}html.nogl #gl,html.nogl .hud,html.nogl #snd,html.nogl #hint,html.nogl #seen,html.nogl #press{display:none}
+html.nogl .sub,html.nogl #xat,html.nogl #titr,html.nogl #tamom,html.nogl #out{position:static;visibility:visible;opacity:1;transform:none;margin:0 auto;padding:18vh 0;pointer-events:auto}html.nogl .sub .w{opacity:1;filter:none}html.nogl #xat p{opacity:1;transform:none}html.nogl #out .ticket{transform:none}
+@media (prefers-reduced-motion:reduce){#hint::after{animation:none}.sub .w{filter:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div id="gate" class="wait">
+  <div class="ticket" id="t1">
+    <div class="tp">
+      <canvas width="640" height="110" aria-hidden="true"></canvas>
+      <h1>«Yagona» kinoteatri</h1>
+      <svg data-word="SEN" role="img" aria-label="SEN"></svg>
+      <p class="film">Bitta tomoshabin uchun film</p>
+      <table>
+        <tr><td>Tomoshabin</td><td data-ism>Sen</td></tr>
+        <tr><td>Joy</td><td>1-qator, 1-joy</td></tr>
+        <tr><td>Seans</td><td data-now>hozir</td></tr>
+        <tr><td>Narxi</td><td>bitta tabassum</td></tr>
+      </table>
+    </div>
+    <button class="ts" id="tear" aria-label="Chiptani yirtib, zalga kirish" disabled><b>1/1</b><i></i></button>
+  </div>
+  <p class="cta"><span id="cta">Zal tayyorlanmoqda</span><small>Ovozni yoqib qo‘y</small></p>
+</div>
+
+<main id="film">
+  <section data-act="hall" style="--len:3.0">
+    <p class="sub" data-t=".05 .23">Zal bo‘m-bo‘sh.</p>
+    <p class="sub" data-t=".25 .45">Chunki bu film bitta tomoshabin uchun olingan.</p>
+    <p class="sub" data-t=".455 .565">Joying tayyor.</p>
+  </section>
+  <section data-act="cosmos" style="--len:4.5">
+    <p class="sub" data-t=".010 .122">Hammasi bitta uchqundan boshlangan.</p>
+    <p class="sub" data-t=".255 .375">Keyin milliardlab yulduz yondi.</p>
+    <p class="sub" data-t=".585 .720">Shu kichkina sayyorada 8&nbsp;milliard odam yashaydi.</p>
+    <p class="sub" data-t=".745 .885">Lekin bitta chiroq boshqacha yonadi.</p>
+  </section>
+  <section data-act="field" style="--len:8.2">
+    <p class="sub" data-t=".075 .150">Dunyo bor edi.</p>
+    <p class="sub" data-t=".158 .235">Faqat rangi yo‘q edi.</p>
+    <p class="sub" data-t=".243 .292">Keyin…</p>
+    <p class="sub" data-t=".385 .452">…kelding.</p>
+    <p class="sub col" data-t=".470 .545">Va hammasi rangga kirdi.</p>
+    <p class="sub col" data-t=".565 .655">Sen kulsang, bahor keladi.</p>
+    <p class="sub col" data-t=".685 .800">Sen gapirsang, shamol ham jim bo‘lib tinglaydi.</p>
+    <p class="sub col" data-t=".850 .955">Sen qarasang, quyosh uyalib, yuzini yashiradi.</p>
+  </section>
+  <section data-act="eye" style="--len:3.7">
+    <p class="sub col verse" data-t=".24 .52">Qaro ko‘zum, kelu mardumlig‘ <br class="m">emdi fan qilg‘il,<br> Ko‘zum qarosig‘a mardum <br class="m">kibi vatan qilg‘il.<small>Alisher Navoiy</small></p>
+    <p class="sub col" data-t=".55 .73">Besh yuz yil oldin yozilgan. Lekin, menimcha, sen haqingda.</p>
+    <p class="sub col" data-t=".76 .90">Ko‘z sevganini ko‘rsa, qorachig‘i kengayadi.</p>
+  </section>
+  <section data-act="heart" style="--len:3.4">
+    <p class="sub col" data-t=".33 .50">Bu esa mening yuragim.</p>
+    <p class="sub col" id="press" data-t=".53 .86">Barmog‘ingni ekranga bosib tur.</p>
+    <p class="sub col" id="seen" data-t=".53 .86">Ko‘rdingmi? Sen yaqin kelsang, har doim shunaqa.</p>
+  </section>
+  <section data-act="letter" style="--len:3.2"><div id="xat"><div></div></div></section>
+  <section data-act="credits" style="--len:3.7">
+    <div id="titr">
+      <dl>
+        <div><dt>Bosh rolda</dt><dd data-ism>Sen</dd></div>
+        <div data-kim hidden><dt>Muallif</dt><dd data-kimdan></dd></div>
+        <div><dt>Rejissyor</dt><dd>Taqdir</dd></div>
+        <div><dt>Ssenariy</dt><dd>Tasodif</dd></div>
+        <div><dt>Operator</dt><dd>Mening ko‘zlarim</dd></div>
+        <div><dt>Musiqa</dt><dd>Sening kulging</dd></div>
+        <div><dt>Yorug‘lik</dt><dd>Sening borliging</dd></div>
+        <div><dt>Pardoz</dt><dd>Kerak bo‘lmadi</dd></div>
+        <div><dt>Kaskadyor</dt><dd>Yuragim<small>Barcha yiqilishlar haqiqiy</small></dd></div>
+      </dl>
+      <p class="fine">Suratga olish paytida birorta ham yulduz zarar ko‘rmadi.</p>
+      <p class="fine">Barcha tuyg‘ular haqiqiy. Har qanday o‘xshashlik tasodif emas.</p>
+    </div>
+    <p id="tamom">Tamom</p>
+  </section>
+  <section data-act="finale" style="--len:5.4">
+    <p class="sub col big mid" data-t=".108 .20">Shoshma.</p>
+    <p class="sub col" data-t=".21 .32">Titrlardan keyin ham sahna bor.</p>
+    <p class="sub col" data-t=".37 .455">Bu men.</p>
+    <p class="sub col" data-t=".49 .565">Bu sen.</p>
+    <p class="sub col" data-t=".575 .675">Oramizda bor-yo‘g‘i bitta harf.</p>
+    <p class="sub col" data-t=".725 .805">Keyingi film. Tez kunda.</p>
+    <p class="sub col" data-t=".825 .905">Bu safar ikkita joy.</p>
+  </section>
+</main>
+
+<div class="hud" id="year"></div>
+<div class="hud" id="bpm"><b>72</b>zarba bir daqiqada</div>
+
+<div id="out" class="col">
+  <div class="ticket" id="t2">
+    <div class="tp">
+      <canvas width="640" height="110" aria-hidden="true"></canvas>
+      <h2>«Yagona» kinoteatri</h2>
+      <svg data-word="BIZ" role="img" aria-label="BIZ"></svg>
+      <p class="film">Ikki tomoshabin uchun film</p>
+      <table>
+        <tr><td>Tomoshabin</td><td data-ikki>Sen va men</td></tr>
+        <tr><td>Joy</td><td>1-qator, 1 va 2-joy</td></tr>
+        <tr><td>Seans</td><td>sen aytgan kuni</td></tr>
+        <tr><td>Narxi</td><td>ikkita tabassum</td></tr>
+      </table>
+    </div>
+    <div class="ts"><b>2/2</b><i></i></div>
+  </div>
+  <div id="ans"><button class="btn" id="yes">Chiptani olaman</button></div>
+</div>
+
+<button id="snd" aria-pressed="true" aria-label="Ovoz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="wv" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<p id="hint">Pastga suring</p>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:2rem">Bu film uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
+<!-- Shahar chiroqlari: GeoNames (CC BY 4.0). Qit’alar: Natural Earth. Shriftlar: Big Shoulders, Alegreya, Alegreya Sans (SIL OFL). 3D: three.js (MIT). -->
+<script src="vendor.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
